@@ -1,0 +1,483 @@
+{
+  "entities": {
+    "PortfolioProfile": {
+      "title": "PortfolioProfile",
+      "description": "Public portfolio profile, about details, and SEO metadata stored at /portfolio_meta/main.",
+      "type": "object",
+      "properties": {
+        "greeting": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Greeting prefix in hero section"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name in hero and navbar"
+        },
+        "titles": {
+          "type": "array",
+          "description": "Rotating developer role titles"
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Hero biography summary"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Profile avatar URL or compressed data URL"
+        },
+        "cvUrl": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Downloadable CV URL"
+        },
+        "badges": {
+          "type": "array",
+          "description": "Floating hero stat badges"
+        },
+        "socialLinks": {
+          "type": "object",
+          "description": "Public social media profile links"
+        },
+        "whoAmI": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "About section Who Am I narrative"
+        },
+        "myApproach": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "About section engineering approach"
+        },
+        "personalDetails": {
+          "type": "object",
+          "description": "Public portfolio personal details"
+        },
+        "seo": {
+          "type": "object",
+          "description": "SEO meta tags configuration"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Explicit public visibility flag"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "greeting",
+        "name",
+        "titles",
+        "bio",
+        "avatarUrl",
+        "cvUrl",
+        "badges",
+        "socialLinks",
+        "whoAmI",
+        "myApproach",
+        "personalDetails",
+        "seo",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioAdminConfig": {
+      "title": "PortfolioAdminConfig",
+      "description": "Private CMS admin configuration stored at /portfolio_config/admin.",
+      "type": "object",
+      "properties": {
+        "secretSlug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "pinCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "enablePin": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["secretSlug", "pinCode", "enablePin", "createdAt", "updatedAt"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Work experience milestone item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "skills": {
+          "type": "array"
+        },
+        "order": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "year",
+        "role",
+        "company",
+        "description",
+        "skills",
+        "order",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TechCategory": {
+      "title": "TechCategory",
+      "description": "Technology stack category grouping.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "items": {
+          "type": "array"
+        },
+        "order": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "description",
+        "items",
+        "order",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project showcase item with optional cover image and PDF document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "shortDescription": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "fullDescription": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "pdfUrl": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "tags": {
+          "type": "array"
+        },
+        "demoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "features": {
+          "type": "array"
+        },
+        "order": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "shortDescription",
+        "fullDescription",
+        "image",
+        "pdfUrl",
+        "tags",
+        "demoUrl",
+        "githubUrl",
+        "features",
+        "order",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Uploaded certificate or award with image or PDF document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "issuer": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "credentialId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "credentialUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "order": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "issuer",
+        "date",
+        "category",
+        "credentialId",
+        "credentialUrl",
+        "image",
+        "description",
+        "order",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor message submitted from the portfolio Contact Me form (Admin-only read).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "message", "read", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin role document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/portfolio_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/PortfolioProfile" },
+      "description": "Public portfolio profile, about info, and SEO metadata (document ID: main)."
+    },
+    "/portfolio_config/{configId}": {
+      "schema": { "$ref": "#/entities/PortfolioAdminConfig" },
+      "description": "Private admin settings (document ID: admin), readable and writable only by admin."
+    },
+    "/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/Experience" },
+      "description": "Work experience timeline entries."
+    },
+    "/tech_stack/{categoryId}": {
+      "schema": { "$ref": "#/entities/TechCategory" },
+      "description": "Technology stack categories and skill items."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects with optional cover images and PDF documents."
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Certificates and awards with images or PDFs."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact form submissions (public create, admin-only read/update/delete)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role directory."
+    }
+  }
+}
