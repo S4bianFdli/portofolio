@@ -1,12 +1,12 @@
 {
-  "projectId": "portofolio-51760",
-  "appId": "1:757761840589:web:11915e57184746b8ea6084",
-  "apiKey": "AIzaSyCekr83G5t4BPzsw7Nsvvw-LViPQwSWkJk",
-  "authDomain": "portofolio-51760.firebaseapp.com",
+  "projectId": "porto-23c25",
+  "appId": "1:557392374846:web:57c9356b3d972dd3fdf56f",
+  "apiKey": "AIzaSyD0K7fE9r5UIxO-GWdaMk3-wN85t6IR_oM",
+  "authDomain": "porto-23c25.firebaseapp.com",
   "firestoreDatabaseId": "(default)",
-  "storageBucket": "portofolio-51760.firebasestorage.app",
-  "messagingSenderId": "757761840589",
-  "measurementId": "G-LZLVNMFZHE",
-  "oAuthClientId": "316992213912-odb9f80dqa85c4epf3ufmutaogsjmrr5.apps.googleusercontent.com",
+  "storageBucket": "porto-23c25.firebaseapp.com",
+  "messagingSenderId": "557392374846",
+  "measurementId": "G-CR48825432",
+  "oAuthClientId": "557392374846-ima4m59mj1hl0ec4tj8pfubgnlmksvuu.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }
